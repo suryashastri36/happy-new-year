@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Happy New Year</title>
+<meta name="description" content="Fireworks over a river of diyas. Tap the sky, float a lamp, and send it with someone's name written in light.">
+<meta name="theme-color" content="#050a16">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Happy New Year">
+<meta property="og:description" content="Open it and look up. Someone lit the sky for you.">
+<meta property="og:image" content="https://suryashastri36.github.io/happy-new-year/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:url" content="https://suryashastri36.github.io/happy-new-year/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M16 2c5 6 6 9 6 12a6 6 0 0 1-12 0c0-3 1-6 6-12z' fill='%23ffb02e'/%3E%3Cpath d='M2 19h28c-2 7-7 11-14 11S4 26 2 19z' fill='%23c4512d'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anek+Devanagari:wght@400;600&family=Rozha+One&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+<p class="still-year" id="stillYear" aria-hidden="true"></p>
+
+<header>
+  <div class="clock">
+    <p id="age"></p>
+    <p id="world"></p>
+  </div>
+  <div class="tools">
+    <button type="button" id="sound" aria-pressed="false" aria-label="Sound">
+      <svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.500 9.500z"/><path class="on" d="M15.500 9a4.200 4.200 0 0 1 0 6M18 6.500a7.800 7.800 0 0 1 0 11"/><path class="off" d="m16 9.500 5 5m0-5-5 5"/></svg>
+    </button>
+    <button type="button" id="pause" aria-pressed="false" aria-label="Pause animation">
+      <svg viewBox="0 0 24 24"><path class="off" d="M9 6v12M15 6v12"/><path class="on" d="M8 5.500v13l10.500-6.500z"/></svg>
+    </button>
+  </div>
+</header>
+
+<main>
+  <h1 id="title">Happy New Year</h1>
+  <p class="wish" id="wish"></p>
+  <p class="from" id="from" hidden></p>
+  <div class="row">
+    <button type="button" class="send" id="open">Write a name in the sky</button>
+    <p class="hint">Tap the sky for a firework, the river for a diya.</p>
+  </div>
+</main>
+
+<dialog id="card" aria-labelledby="cardTitle">
+  <form method="dialog" id="form">
+    <div class="head">
+      <h2 id="cardTitle">Whose name goes up?</h2>
+      <button type="button" id="close" aria-label="Close"><svg viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></svg></button>
+    </div>
+    <div class="pair">
+      <label>Their name <input id="fTo" maxlength="22" autocomplete="off"></label>
+      <label>Your name <input id="fFrom" maxlength="30" autocomplete="off"></label>
+    </div>
+    <label>Your wish <textarea id="fWish" rows="2" maxlength="160"></textarea></label>
+    <div class="acts">
+      <a id="wa" class="send" target="_blank" rel="noopener">Send on WhatsApp</a>
+      <button type="button" id="copy">Copy link</button>
+    </div>
+    <p class="note" id="note" role="status">The names travel inside the link. Nothing is stored online.</p>
+  </form>
+</dialog>
+<noscript><p style="position:fixed;inset:40% 0 auto;text-align:center">Happy New Year! Turn on JavaScript to see the fireworks.</p></noscript>
+<script src="main.js"></script>
+</body>
+</html>

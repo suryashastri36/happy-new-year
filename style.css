@@ -1,0 +1,59 @@
+:root{
+  --night:#050a16; --ivory:#fff1d6; --dim:#c3bfb8; --marigold:#ffb02e; --clay:#c4512d; --river:#0b1a2b;
+  --display:"Rozha One",Georgia,serif; --ui:"Anek Devanagari",system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%;overflow:hidden;background:var(--night);color:var(--ivory);font:400 1rem/1.45 var(--ui)}
+body{background:linear-gradient(#050a16,#0c2135 45%,#5b3427 60%,#0a1624 60.2%,#050a14);-webkit-tap-highlight-color:transparent}
+#sky{position:fixed;inset:0;width:100%;height:100%;display:block;touch-action:manipulation;cursor:crosshair}
+header,main{position:fixed;z-index:2;pointer-events:none;
+  left:max(clamp(1.1rem,4vw,3.5rem),env(safe-area-inset-left));right:max(clamp(1.1rem,4vw,3.5rem),env(safe-area-inset-right))}
+button,a,input,textarea{font:inherit;color:inherit;pointer-events:auto}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--marigold);outline-offset:3px}
+
+header{top:max(1.1rem,env(safe-area-inset-top));display:flex;justify-content:space-between;align-items:flex-start;gap:1rem}
+.clock{font-variant-numeric:tabular-nums;text-shadow:0 0 12px #050a16}
+#world{color:var(--dim);font-size:.9rem}
+.tools{display:flex;gap:.25rem;flex:none}
+.tools button,#close{width:44px;height:44px;display:grid;place-items:center;border:0;border-radius:50%;background:transparent}
+.tools button:hover,#close:hover{background:#fff1d61f}
+svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+[aria-pressed=false] .on,[aria-pressed=true] .off{display:none}
+
+main{bottom:max(clamp(1.2rem,4vh,2.5rem),env(safe-area-inset-bottom))}
+h1{font:400 clamp(2.5rem,7vw,5.5rem)/1.02 var(--display);letter-spacing:-.01em;text-wrap:balance;overflow-wrap:anywhere;text-shadow:0 2px 30px #050a16cc}
+h1.long{font-size:clamp(2rem,5vw,4rem)}
+.wish{margin-top:.45rem;max-width:38rem;font-size:clamp(1.05rem,1.6vw,1.3rem);text-shadow:0 0 14px #050a16;overflow-wrap:anywhere}
+.from{color:var(--marigold);font-size:1.05rem;text-shadow:0 0 14px #050a16;overflow-wrap:anywhere}
+.row{display:flex;flex-wrap:wrap;align-items:center;gap:.7rem 1.3rem;margin-top:1.1rem}
+.send{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.35rem 1.4rem .25rem;border:0;border-radius:4px;background:var(--marigold);color:#241003;font-weight:600;text-decoration:none;transition:background .15s}
+.send:hover{background:#ffc766}
+.send:active{transform:translateY(1px)}
+.hint{color:var(--dim);font-size:.95rem;text-shadow:0 0 10px #050a16}
+
+dialog{position:fixed;inset:auto 0 max(1rem,env(safe-area-inset-bottom));margin:0 auto;width:min(34rem,calc(100% - 1.5rem));max-height:calc(100dvh - 2rem);overflow:auto;padding:1.1rem 1.3rem 1.2rem;border:0;border-top:3px solid var(--marigold);border-radius:6px;background:#0b1a2bf5;color:var(--ivory)}
+dialog::backdrop{background:transparent}
+dialog[open]{animation:rise .3s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{transform:translateY(30px);opacity:0}}
+body:has(dialog[open]) main{visibility:hidden}
+.head{display:flex;justify-content:space-between;align-items:center}
+h2{font:400 1.6rem/1.2 var(--display)}
+#close{margin-right:-.6rem}
+form{display:grid;gap:.8rem}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:.8rem}
+label{display:grid;gap:.25rem;font-size:.95rem;color:var(--dim)}
+input,textarea{width:100%;min-width:0;padding:.55rem .7rem .45rem;border:1px solid #56697c;border-radius:4px;background:#06101d;color:var(--ivory);font-size:1.05rem;resize:none}
+.acts{display:flex;flex-wrap:wrap;gap:.7rem}
+.acts>*{flex:1 1 8rem}
+.acts .send{padding-inline:.5rem;white-space:nowrap}
+#copy{min-height:48px;border:1px solid #56697c;border-radius:4px;background:transparent}
+#copy:hover{border-color:var(--ivory)}
+.note{font-size:.9rem;color:var(--dim)}
+
+.still-year{display:none}
+.no-gl #sky,.no-gl .hint,.no-gl .tools{display:none}
+.no-gl .still-year{display:block;position:fixed;inset:16% 0 auto;text-align:center;font:400 clamp(7rem,28vw,20rem)/1 var(--display);color:var(--marigold)}
+@media (max-height:520px){h1,h1.long{font-size:1.8rem}.wish{font-size:1rem}.hint{display:none}.row{margin-top:.6rem}}
+@media (prefers-reduced-motion:reduce){dialog[open]{animation:none}}
