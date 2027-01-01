@@ -45,11 +45,41 @@ function tick() {
 }
 
 const card = { to: '', from: '', wish: '' };
+
+// Short links. Plain English stays readable (#Priya~Rahul). Anything else is packed at
+// one byte per Hindi letter, where the usual %E0%A4%85 form needs nine characters.
+function pack(parts) {
+  while (parts.length && !parts[parts.length - 1]) parts.pop();
+  if (!parts.length) return '';
+  if (parts.every(p => /^[A-Za-z0-9 ]*$/.test(p))) return parts.map(p => p.replace(/ /g, '-')).join('~');
+  let b = '';
+  for (const ch of parts.join('\x01').split('')) {
+    const c = ch.charCodeAt(0);
+    b += c < 128 ? ch : c >= 0x900 && c < 0x980 ? String.fromCharCode(c - 0x900 + 128) : '\x02' + String.fromCharCode(c >> 8, c & 255);
+  }
+  return '.' + btoa(b).replace(/=+$/, '').replace(/\+/g, '-').replace(/\//g, '_') + '0';   // the 0 keeps - or _ off the end
+}
+function unpack(h) {
+  if (h[0] !== '.') return h.split('~').map(p => p.replace(/-/g, ' '));
+  const b = atob(h.slice(1, -1).replace(/-/g, '+').replace(/_/g, '/'));
+  let s = '';
+  for (let i = 0; i < b.length; i++) {
+    const c = b.charCodeAt(i);
+    if (c === 2) { s += String.fromCharCode(b.charCodeAt(i + 1) << 8 | b.charCodeAt(i + 2)); i += 2; }
+    else s += c < 128 ? b[i] : String.fromCharCode(c - 128 + 0x900);
+  }
+  return s.split('\x01');
+}
 function readLink() {
-  const q = new URLSearchParams(location.hash.slice(1));
-  card.to = (q.get('to') || '').trim().slice(0, 22);
-  card.from = (q.get('from') || '').trim().slice(0, 30);
-  card.wish = (q.get('wish') || '').trim().slice(0, 160);
+  const h = location.hash.slice(1);
+  let v = [];
+  try {
+    if (/^(to|from|wish)=/.test(h)) { const q = new URLSearchParams(h); v = [q.get('to'), q.get('from'), q.get('wish')]; }   // first version's links
+    else v = unpack(decodeURIComponent(h));
+  } catch { /* a cut-off link simply opens the general page */ }
+  card.to = (v[0] || '').trim().slice(0, 22);
+  card.from = (v[1] || '').trim().slice(0, 30);
+  card.wish = (v[2] || '').trim().slice(0, 160);
 }
 function setCard() {
   $('title').textContent = (year.waiting ? 'Almost the New Year' : 'Happy New Year') + (card.to ? `, ${card.to}` : '');
@@ -557,10 +587,7 @@ addEventListener('hashchange', () => { readLink(); setCard(); show.restart(); })
 
 const dlg = $('card');
 function link() {
-  const q = new URLSearchParams();
-  for (const [k, id] of [['to', 'fTo'], ['from', 'fFrom'], ['wish', 'fWish']]) { const v = $(id).value.trim(); if (v) q.set(k, v); }
-  // %20 rather than +, so chat apps keep the whole link clickable
-  const h = q.toString().replace(/\+/g, '%20');
+  const h = pack(['fTo', 'fFrom', 'fWish'].map(id => $(id).value.trim()));
   return location.origin + location.pathname + (h ? '#' + h : '');
 }
 function refresh() {
