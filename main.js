@@ -79,12 +79,13 @@ function readLink() {
   } catch { /* a cut-off link simply opens the general page */ }
   card.to = (v[0] || '').trim().slice(0, 22);
   card.from = (v[1] || '').trim().slice(0, 30);
-  card.wish = (v[2] || '').trim().slice(0, 160);
+  card.wish = (v[2] || '').trim().slice(0, 500);
 }
 function setCard() {
   $('title').textContent = (year.waiting ? 'Almost the New Year' : 'Happy New Year') + (card.to ? `, ${card.to}` : '');
   $('title').className = card.to.length > 9 ? 'long' : '';
   $('wish').textContent = card.wish || 'नया साल मुबारक हो। May every lamp on this river be a good day on its way to you.';
+  $('wish').classList.toggle('verse', card.wish.length > 90 || card.wish.includes('\n'));
   $('from').hidden = !card.from;
   $('from').textContent = card.from ? `From ${card.from}` : '';
   $('stillYear').textContent = year.y;
